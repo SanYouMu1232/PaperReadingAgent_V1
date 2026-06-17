@@ -1,0 +1,14 @@
+[server]
+# Streamlit Cloud runs in headless mode
+headless = true
+# Default port (Streamlit Cloud overrides via $PORT env var)
+port = 8501
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#2563eb"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f8fafc"
+textColor = "#1e293b"

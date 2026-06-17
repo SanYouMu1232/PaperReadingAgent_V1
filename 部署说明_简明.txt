@@ -1,0 +1,47 @@
+﻿Paper Reading Agent 线上部署替换说明
+=================================
+
+你需要替换 / 新增的文件：
+
+1. 替换根目录 app.py
+   用这个文件夹里的 app.py 覆盖你项目原来的 app.py。
+
+2. 新增 .streamlit/secrets.example.toml
+   这个只是示例文件，不要把真实 API Key 提交到公开仓库。
+
+3. requirements.txt 不需要改
+   继续使用原项目里的 requirements.txt 即可。
+
+线上部署建议
+------------
+如果用 Streamlit Cloud：
+
+1. 把项目上传到 GitHub。
+2. 到 Streamlit Cloud 新建 App。
+3. Main file path 填：app.py
+4. 在 App 的 Settings / Secrets 里填：
+
+DEEPSEEK_API_KEY = "sk-你的真实Key"
+
+5. 不要把真实 Key 写进 app.py，也不要上传 .env。
+
+这版 app.py 改了什么
+--------------------
+1. 去掉“打开本地文件夹”按钮。
+   线上服务器不能打开用户电脑文件夹。
+
+2. 新增下载按钮。
+   生成完成后页面底部会出现：
+   - 下载本次全部结果（ZIP）
+   - 下载单个 Word / Excel 文件
+   - 下载运行日志
+
+3. API Key 改为部署友好方式。
+   优先读取 Streamlit Secrets 里的 DEEPSEEK_API_KEY。
+   如果没有配置 Secrets，页面上也可以临时输入 Key。
+   临时输入的 Key 不会写入服务器文件。
+
+4. 结果仍然会临时生成在服务器的 3.output。
+   但用户主要通过下载按钮拿结果。
+
+5. 失败时会提供“下载错误日志”按钮。
